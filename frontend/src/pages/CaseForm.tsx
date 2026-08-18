@@ -63,7 +63,7 @@ export const CaseForm: React.FC<CaseFormProps> = ({ onCaseSubmitted }) => {
 
   // Load Diseases
   useEffect(() => {
-    fetch('http://localhost:8000/api/v1/diseases/')
+    fetch('http://localhost:3001/api/v1/diseases/')
       .then(res => res.json())
       .then(data => setDiseases(data))
       .catch(() => {
@@ -131,7 +131,7 @@ export const CaseForm: React.FC<CaseFormProps> = ({ onCaseSubmitted }) => {
     setSecurityError(null);
 
     try {
-      const response = await fetch('http://localhost:8000/api/v1/auth/login', {
+      const response = await fetch('http://localhost:3001/api/v1/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -193,7 +193,7 @@ export const CaseForm: React.FC<CaseFormProps> = ({ onCaseSubmitted }) => {
           hospital_name: hospitalName
         };
 
-        const caseRes = await fetch('http://localhost:8000/api/v1/cases/', {
+        const caseRes = await fetch('http://localhost:3001/api/v1/cases/', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)

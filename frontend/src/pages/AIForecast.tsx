@@ -99,7 +99,7 @@ export const AIForecast: React.FC = () => {
 
   const fetchClusters = () => {
     setIsLoadingCluster(true);
-    fetch('http://localhost:8000/api/v1/cases/clusters')
+    fetch('http://localhost:3001/api/v1/cases/clusters')
       .then(res => res.json())
       .then(data => {
         setBackendClusters(data);
@@ -144,7 +144,7 @@ export const AIForecast: React.FC = () => {
       }
     });
 
-    fetch(`http://localhost:8000/api/v1/cases/forecast/${district}`)
+    fetch(`http://localhost:3001/api/v1/cases/forecast/${district}`)
       .then(res => res.json())
       .then(data => {
         const mergedActive = (data.current_active_cases || 0) + localCount;

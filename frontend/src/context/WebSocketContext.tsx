@@ -45,7 +45,7 @@ export const WebSocketProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     let reconnectTimeout: any;
 
     const connect = () => {
-      const socket = new WebSocket('ws://localhost:8000/ws');
+      const socket = new WebSocket('ws://localhost:3001/ws');
       socketRef.current = socket;
 
       socket.onopen = () => {

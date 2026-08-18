@@ -39,7 +39,7 @@ export const AIChatbot: React.FC = () => {
     setIsTyping(true);
 
     try {
-      const response = await fetch('http://localhost:8000/api/v1/chatbot', {
+      const response = await fetch('http://localhost:3001/api/v1/chatbot', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -19,7 +19,7 @@ export const DistrictDetail: React.FC<DistrictDetailProps> = ({ districtName, on
   useEffect(() => {
     setIsLoading(true);
     // Fetch District specific statistics
-    fetch(`http://localhost:8000/api/v1/district-stats/${districtName}`)
+    fetch(`http://localhost:3001/api/v1/district-stats/${districtName}`)
       .then(res => res.json())
       .then(data => {
         setStats(data);
@@ -45,7 +45,7 @@ export const DistrictDetail: React.FC<DistrictDetailProps> = ({ districtName, on
       });
 
     // Fetch District facilities
-    fetch(`http://localhost:8000/api/v1/facilities/?district=${districtName}`)
+    fetch(`http://localhost:3001/api/v1/facilities/?district=${districtName}`)
       .then(res => res.json())
       .then(data => setFacilities(data))
       .catch(() => {

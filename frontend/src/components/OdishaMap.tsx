@@ -26,6 +26,9 @@ interface OdishaMapProps {
 }
 
 // Adjust leaflet icons paths
+if (typeof window !== 'undefined') {
+  (window as any).L = L;
+}
 delete (L.Icon.Default.prototype as any)._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
@@ -83,7 +86,7 @@ const LeafletHeatLayer: React.FC<{ cases: CaseData[] }> = ({ cases }) => {
       if (!script) {
         script = document.createElement('script');
         script.id = scriptId;
-        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js';
+        script.src = '/leaflet-heat.js';
         script.async = true;
         
         script.onload = () => {
@@ -136,7 +139,7 @@ export const OdishaMap: React.FC<OdishaMapProps> = ({ onDistrictClick, selectedD
 
   // Fetch GeoJSON Boundaries
   useEffect(() => {
-    fetch('https://cdn.jsdelivr.net/gh/udit-001/india-maps-data@main/geojson/states/odisha.geojson')
+    fetch('/odisha.geojson')
       .then(res => res.json())
       .then(data => {
         setGeoJsonData(data);
@@ -150,7 +153,7 @@ export const OdishaMap: React.FC<OdishaMapProps> = ({ onDistrictClick, selectedD
 
   // Fetch Diseases for filtering dropdown
   useEffect(() => {
-    fetch('http://localhost:8000/api/v1/diseases/')
+    fetch('http://localhost:3001/api/v1/diseases/')
       .then(res => res.json())
       .then(data => setDiseases(data))
       .catch(() => {
@@ -203,7 +206,7 @@ export const OdishaMap: React.FC<OdishaMapProps> = ({ onDistrictClick, selectedD
       }
     });
 
-    let url = 'http://localhost:8000/api/v1/cases/?';
+    let url = 'http://localhost:3001/api/v1/cases/?';
     if (selectedDisease) url += `disease_id=${selectedDisease}&`;
     if (selectedSeverity) url += `severity=${selectedSeverity}&`;
 

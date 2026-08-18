@@ -14,7 +14,7 @@ export const ReportsHub: React.FC = () => {
   const districts = ["Khordha", "Cuttack", "Ganjam", "Puri", "Balasore", "Mayurbhanj", "Sambalpur", "Sundargarh"];
 
   const handleDownload = async (format: 'pdf' | 'csv' | 'excel') => {
-    let endpoint = `http://localhost:8000/api/v1/reports/export/${format}`;
+    let endpoint = `http://localhost:3001/api/v1/reports/export/${format}`;
     
     // Read instant data from local storage
     const localStr = localStorage.getItem('registered_forecasting_cases');

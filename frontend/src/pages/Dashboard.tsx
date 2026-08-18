@@ -129,7 +129,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ onDistrictSelect }) => {
     });
 
     // Fetch Summary statistics
-    fetch('http://localhost:8000/api/v1/summary')
+    fetch('http://localhost:3001/api/v1/summary')
       .then(res => res.json())
       .then(data => {
         setSummary({
